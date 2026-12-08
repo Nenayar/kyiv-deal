@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>КиївЗнижки — Агрегатор акцій супермаркетів Києва</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="/" class="brand">
+          <span class="brand-mark" aria-hidden="true">%</span>
+          <div>
+            <div class="brand-name">КиївЗнижки</div>
+            <div class="brand-sub">Супермаркети Києва · Актуальні та майбутні акції</div>
+          </div>
+        </a>
+
+        <div class="topbar-actions">
+          <button id="btnSources" class="btn btn-ghost" type="button" title="Стан джерел даних">
+            <span class="status-dot" id="syncDot"></span>
+            <span id="syncSummary">Джерела</span>
+          </button>
+
+          <button id="btnAddDeal" class="btn btn-outline" type="button">
+            + Додати акцію
+          </button>
+
+          <button id="btnShoppingList" class="btn btn-primary" type="button">
+            <span>🛒 Мій список</span>
+            <span class="badge-pill" id="listCountBadge">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-layout">
+      <!-- Top Control Bar -->
+      <section class="controls-bar" aria-label="Пошук та перемикання статусу">
+        <div class="status-tabs" role="tablist" aria-label="Статус акцій">
+          <button class="tab-btn active" data-status="all" role="tab" aria-selected="true">
+            Усі акції <span class="tab-count" id="countAll">0</span>
+          </button>
+          <button class="tab-btn" data-status="active" role="tab" aria-selected="false">
+            Діють зараз <span class="tab-count" id="countActive">0</span>
+          </button>
+          <button class="tab-btn" data-status="upcoming" role="tab" aria-selected="false">
+            Скоро почнуться <span class="tab-count" id="countUpcoming">0</span>
+          </button>
+        </div>
+
+        <div class="search-sort-row">
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Пошук товарів, брендів або акцій (напр. масло, гречка, ікра, сік)..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="sort-wrap">
+            <label for="sortSelect" class="sr-only">Сортування</label>
+            <select id="sortSelect">
+              <option value="discount_desc">За знижкою: найбільші спочатку</option>
+              <option value="savings_desc">За економією в гривнях (₴)</option>
+              <option value="price_asc">За ціною: від дешевших</option>
+              <option value="price_desc">За ціною: від дорожчих</option>
+              <option value="ending_soon">Скоро закінчуються</option>
+              <option value="starting_soon">Найближчі за датою старту</option>
+            </select>
+          </div>
+
+          <button id="btnToggleFilters" class="btn btn-outline mobile-only" type="button">
+            Фільтри
+          </button>
+        </div>
+      </section>
+
+      <!-- Content Grid: Sidebar + Deals -->
+      <div class="workspace">
+        <aside id="filtersPanel" class="filters-panel" aria-label="Фільтри">
+          <div class="filters-header">
+            <h2>Фільтри</h2>
+            <button id="btnResetFilters" class="link-btn" type="button">Скинути все</button>
+          </div>
+
+          <div class="filter-group">
+            <h3>Мережі супермаркетів</h3>
+            <div id="storeFilters" class="checkbox-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Категорії продуктів</h3>
+            <div id="categoryFilters" class="checkbox-list"></div>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <h3>Мінімальна знижка</h3>
+              <span id="minDiscountValue" class="value-chip">0%</span>
+            </div>
+            <input
+              id="minDiscountRange"
+              type="range"
+              min="0"
+              max="50"
+              step="5"
+              value="0"
+            />
+            <div class="quick-chips">
+              <button type="button" class="chip-btn" data-discount="20">від 20%</button>
+              <button type="button" class="chip-btn" data-discount="30">від 30%</button>
+              <button type="button" class="chip-btn" data-discount="40">від 40%</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h3>Максимальна ціна (₴)</h3>
+            <input
+              id="maxPriceInput"
+              type="number"
+              min="0"
+              step="10"
+              placeholder="Наприклад, 200"
+              class="number-input"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label class="toggle-row">
+              <input id="noLoyaltyCheck" type="checkbox" />
+              <span>Лише без картки лояльності</span>
+            </label>
+          </div>
+        </aside>
+
+        <section class="deals-area" aria-live="polite">
+          <div class="results-meta">
+            <div id="resultsSummary" class="results-summary">Завантаження акцій...</div>
+            <div id="activeChips" class="active-chips"></div>
+          </div>
+
+          <div id="dealsGrid" class="deals-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Deal Details Modal -->
+    <div id="dealModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button class="modal-close" data-close="dealModal" aria-label="Закрити">&times;</button>
+        <div id="dealModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Sources & Sync Modal -->
+    <div id="sourcesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sourcesTitle">
+      <div class="modal-card">
+        <button class="modal-close" data-close="sourcesModal" aria-label="Закрити">&times;</button>
+        <h2 id="sourcesTitle" class="modal-heading">Джерела даних та синхронізація</h2>
+        <p class="modal-desc">
+          Бекенд намагається зібрати актуальні знижки з відкритих каталогів мереж Києва. Якщо джерело недоступне або не має відкритого API, автоматично підключається резервна база акцій.
+        </p>
+        <div id="sourcesList" class="sources-list"></div>
+        <div class="modal-footer">
+          <span id="lastUpdatedText" class="muted-text"></span>
+          <button id="btnRefreshNow" class="btn btn-primary" type="button">↻ Оновити зараз</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Custom Deal Modal -->
+    <div id="addDealModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="addDealTitle">
+      <div class="modal-card">
+        <button class="modal-close" data-close="addDealModal" aria-label="Закрити">&times;</button>
+        <h2 id="addDealTitle" class="modal-heading">Додати знайдену акцію</h2>
+        <form id="addDealForm" class="deal-form">
+          <div class="form-row">
+            <label>
+              Назва товару *
+              <input name="title" required placeholder="Напр. Сир твердий Гауда, 200 г" />
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <label>
+              Мережа *
+              <select name="storeId" id="formStoreSelect" required></select>
+            </label>
+            <label>
+              Категорія *
+              <select name="category" id="formCategorySelect" required></select>
+            </label>
+          </div>
+          <div class="form-grid-3">
+            <label>
+              Стара ціна (₴) *
+              <input name="oldPrice" type="number" step="0.01" min="1" required placeholder="120.00" />
+            </label>
+            <label>
+              Нова ціна (₴) *
+              <input name="newPrice" type="number" step="0.01" min="1" required placeholder="79.90" />
+            </label>
+            <label>
+              Вага / об’єм
+              <input name="unit" placeholder="200 г" value="1 шт" />
+            </label>
+          </div>
+          <div class="form-grid-2">
+            <label>
+              Початок акції *
+              <input name="startDate" type="date" required />
+            </label>
+            <label>
+              Завершення акції *
+              <input name="endDate" type="date" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Умови акції (кожна з нового рядка)
+              <textarea
+                name="conditions"
+                rows="3"
+                placeholder="Діє в магазинах Києва&#10;Максимум 3 шт. в один чек"
+              ></textarea>
+            </label>
+          </div>
+          <label class="toggle-row">
+            <input name="loyaltyRequired" type="checkbox" />
+            <span>Потрібна картка лояльності мережі</span>
+          </label>
+          <div id="addDealError" class="form-error hidden"></div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-close="addDealModal">Скасувати</button>
+            <button type="submit" class="btn btn-primary">Зберегти акцію</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Shopping List Drawer -->
+    <div id="listDrawerBackdrop" class="drawer-backdrop hidden">
+      <aside class="drawer" role="dialog" aria-modal="true" aria-label="Мій список покупок">
+        <div class="drawer-header">
+          <div>
+            <h2>🛒 Мій список покупок</h2>
+            <p class="muted-text">Обрані акції для походу в супермаркети</p>
+          </div>
+          <button class="modal-close static" id="btnCloseDrawer" aria-label="Закрити">&times;</button>
+        </div>
+
+        <div id="shoppingListBody" class="drawer-body"></div>
+
+        <div class="drawer-footer">
+          <div class="savings-summary">
+            <div class="summary-line">
+              <span>Сума зі знижками:</span>
+              <strong id="listTotalNew">0.00 ₴</strong>
+            </div>
+            <div class="summary-line accent">
+              <span>Ваша економія:</span>
+              <strong id="listTotalSavings">0.00 ₴</strong>
+            </div>
+          </div>
+          <div class="drawer-actions">
+            <button id="btnCopyList" class="btn btn-outline" type="button">📋 Скопіювати</button>
+            <button id="btnClearList" class="btn btn-ghost danger" type="button">Очистити</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
