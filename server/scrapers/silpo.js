@@ -51,6 +51,7 @@ export async function fetchSilpoLiveDeals() {
             ? rawIcon
             : `https://images.silpo.ua/products/300x300/webp/${rawIcon}`
           : null;
+        const productUrl = item.slug ? `https://silpo.ua/product/${item.slug}` : null;
 
         return {
           id: `silpo-live-${item.id}`,
@@ -60,6 +61,7 @@ export async function fetchSilpoLiveDeals() {
           storeName: 'Сільпо',
           category,
           imageUrl,
+          productUrl,
           oldPrice,
           newPrice,
           discountPercent,

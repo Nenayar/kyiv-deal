@@ -125,6 +125,28 @@ export function getFallbackImage(category, title = '') {
   return '/images/grains.svg';
 }
 
+export function buildStoreProductUrl(storeId, title = '') {
+  const q = encodeURIComponent(String(title).trim());
+  switch (storeId) {
+    case 'silpo':
+      return `https://silpo.ua/search?find=${q}`;
+    case 'atb':
+      return `https://www.atbmarket.com/sch?lang=uk&query=${q}`;
+    case 'novus':
+      return `https://novus.zakaz.ua/uk/search/?q=${q}`;
+    case 'fora':
+      return `https://fora.ua/search?find=${q}`;
+    case 'varus':
+      return `https://varus.ua/uk/search?q=${q}`;
+    case 'auchan':
+      return `https://auchan.zakaz.ua/uk/search/?q=${q}`;
+    case 'roshen':
+      return `https://roshenstores.com/search?q=${q}`;
+    default:
+      return `https://www.google.com/search?q=${q}`;
+  }
+}
+
 function offsetDate(daysFromToday) {
   const date = new Date();
   date.setHours(12, 0, 0, 0);

@@ -58,6 +58,7 @@ export async function fetchZakazLiveDeals(chainKey) {
 
         const imageUrl =
           item.img?.s350x350 || item.img?.s200x200 || item.img?.s150x150 || null;
+        const productUrl = item.web_url || null;
 
         return {
           id: `${chainKey}-live-${item.ean || item.sku}`,
@@ -67,6 +68,7 @@ export async function fetchZakazLiveDeals(chainKey) {
           storeName: cfg.name,
           category,
           imageUrl,
+          productUrl,
           oldPrice,
           newPrice,
           discountPercent,

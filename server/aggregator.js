@@ -1,7 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { STORES, CATEGORIES, buildSeedDeals, getFallbackImage } from './data/seedDeals.js';
+import {
+  STORES,
+  CATEGORIES,
+  buildSeedDeals,
+  getFallbackImage,
+  buildStoreProductUrl,
+} from './data/seedDeals.js';
 import { fetchSilpoLiveDeals } from './scrapers/silpo.js';
 import { fetchZakazLiveDeals } from './scrapers/zakaz.js';
 
@@ -33,11 +39,13 @@ function enrichDeal(deal) {
   const daysLeft = Math.max(0, Math.round((endMs - todayMs) / 86400000));
 
   const fallbackImage = getFallbackImage(deal.category, deal.title);
+  const productUrl = deal.productUrl || buildStoreProductUrl(deal.storeId, deal.title);
 
   return {
     ...deal,
     imageUrl: deal.imageUrl || fallbackImage,
     fallbackImage,
+    productUrl,
     status,
     daysUntilStart,
     daysLeft,

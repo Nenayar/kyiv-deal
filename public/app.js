@@ -393,7 +393,14 @@ function renderDeals() {
           </div>
 
           <div>
-            <h3 class="deal-title">${escapeHtml(deal.title)}</h3>
+            <h3 class="deal-title">
+              <a
+                class="deal-title-link"
+                href="${escapeHtml(deal.productUrl)}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >${escapeHtml(deal.title)}</a>
+            </h3>
             <div class="deal-unit">${escapeHtml(deal.unit)} · ${escapeHtml(deal.pricePerBaseUnit)}</div>
           </div>
 
@@ -435,6 +442,15 @@ function renderDeals() {
               ${inList ? '✓ У списку' : '+ У список'}
             </button>
           </div>
+
+          <a
+            class="store-link-btn"
+            href="${escapeHtml(deal.productUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Перейти в магазин «${escapeHtml(store.name)}» ↗
+          </a>
         </article>
       `;
     })
@@ -511,9 +527,14 @@ function openDealModal(dealId) {
     </div>
 
     <div class="modal-footer">
-      <span class="muted-text">Джерело: ${
-        deal.source === 'live' ? 'Live API мережі' : deal.source === 'custom' ? 'Додано користувачем' : 'Каталог КиївЗнижки'
-      }</span>
+      <a
+        class="btn btn-outline"
+        href="${escapeHtml(deal.productUrl)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Відкрити в «${escapeHtml(store.name)}» ↗
+      </a>
       <button type="button" class="btn ${inList ? 'btn-in-list' : 'btn-primary'}" id="modalToggleListBtn">
         ${inList ? '✓ Видалити зі списку' : '+ Додати у мій список'}
       </button>
