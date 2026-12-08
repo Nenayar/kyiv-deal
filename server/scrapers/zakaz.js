@@ -56,6 +56,9 @@ export async function fetchZakazLiveDeals(chainKey) {
         const discountPercent =
           item.discount.value || Math.round(((oldPrice - newPrice) / oldPrice) * 100);
 
+        const imageUrl =
+          item.img?.s350x350 || item.img?.s200x200 || item.img?.s150x150 || null;
+
         return {
           id: `${chainKey}-live-${item.ean || item.sku}`,
           title: item.title || `Акційний товар ${cfg.name}`,
@@ -63,6 +66,7 @@ export async function fetchZakazLiveDeals(chainKey) {
           storeId: chainKey,
           storeName: cfg.name,
           category,
+          imageUrl,
           oldPrice,
           newPrice,
           discountPercent,

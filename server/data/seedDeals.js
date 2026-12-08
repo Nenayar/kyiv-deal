@@ -95,6 +95,22 @@ export const CATEGORIES = [
   { id: 'juices', name: 'Соки', icon: '🍊' },
 ];
 
+export function getFallbackImage(category, title = '') {
+  const t = String(title).toLowerCase();
+  if (category === 'oils_butter') {
+    return t.includes('масл') ? '/images/butter.svg' : '/images/oil.svg';
+  }
+  if (category === 'dairy') {
+    return t.includes('сир') ? '/images/cheese.svg' : '/images/milk.svg';
+  }
+  if (category === 'grains') return '/images/grains.svg';
+  if (category === 'meat') return '/images/meat.svg';
+  if (category === 'fish') return '/images/fish.svg';
+  if (category === 'caviar') return '/images/caviar.svg';
+  if (category === 'juices') return '/images/juice.svg';
+  return '/images/grains.svg';
+}
+
 function offsetDate(daysFromToday) {
   const date = new Date();
   date.setHours(12, 0, 0, 0);

@@ -45,6 +45,13 @@ export async function fetchSilpoLiveDeals() {
         const oldPrice = Number(item.oldPrice);
         const newPrice = Number(item.price);
         const discountPercent = Math.round(((oldPrice - newPrice) / oldPrice) * 100);
+        const rawIcon = item.icon || item.mainImage || '';
+        const imageUrl = rawIcon
+          ? rawIcon.startsWith('http')
+            ? rawIcon
+            : `https://images.silpo.ua/products/300x300/webp/${rawIcon}`
+          : null;
+
         return {
           id: `silpo-live-${item.id}`,
           title: item.title || 'Акційний товар Сільпо',
@@ -52,6 +59,7 @@ export async function fetchSilpoLiveDeals() {
           storeId: 'silpo',
           storeName: 'Сільпо',
           category,
+          imageUrl,
           oldPrice,
           newPrice,
           discountPercent,

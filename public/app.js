@@ -322,6 +322,15 @@ function renderDeals() {
             ${getStatusBadgeHtml(deal)}
           </div>
 
+          <div class="deal-media">
+            <img
+              src="${escapeHtml(deal.imageUrl)}"
+              alt="${escapeHtml(deal.title)}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${escapeHtml(deal.fallbackImage)}'"
+            />
+          </div>
+
           <div class="deal-meta-row">
             <span>${cat.icon} ${escapeHtml(cat.name)}</span>
             <span class="promo-tag">${escapeHtml(deal.promoType)}</span>
@@ -390,6 +399,14 @@ function openDealModal(dealId) {
         ${escapeHtml(store.name)} (${store.kyivStoresCount || 'Київ'} магаз. у Києві)
       </span>
       ${getStatusBadgeHtml(deal)}
+    </div>
+
+    <div class="modal-media">
+      <img
+        src="${escapeHtml(deal.imageUrl)}"
+        alt="${escapeHtml(deal.title)}"
+        onerror="this.onerror=null;this.src='${escapeHtml(deal.fallbackImage)}'"
+      />
     </div>
 
     <h2 id="modalTitle" class="modal-heading">${escapeHtml(deal.title)}</h2>
