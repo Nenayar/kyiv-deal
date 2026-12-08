@@ -137,11 +137,11 @@ export function buildStoreProductUrl(storeId, title = '') {
     case 'fora':
       return `https://fora.ua/search?find=${q}`;
     case 'varus':
-      return `https://varus.ua/uk/search?q=${q}`;
+      return `https://varus.ua/search?q=${q}`;
     case 'auchan':
       return `https://auchan.zakaz.ua/uk/search/?q=${q}`;
     case 'roshen':
-      return `https://roshenstores.com/search?q=${q}`;
+      return `https://roshenstores.com/catalog?q=${q}`;
     default:
       return `https://www.google.com/search?q=${q}`;
   }
