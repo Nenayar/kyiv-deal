@@ -83,6 +83,20 @@ export const STORES = [
         'Доставка по всьому Києву через Zakaz.ua (від 69 ₴, безкоштовно від 1800 ₴), а також безкоштовний самовивіз із гіпермаркетів та точок Pick Up Point.',
     },
   },
+  {
+    id: 'roshen',
+    name: 'Рошен',
+    color: '#9F1239',
+    bgSoft: '#FFF1F2',
+    loyaltyName: 'Клуб Roshen',
+    kyivStoresCount: 42,
+    delivery: {
+      service: 'ROSHEN / Glovo',
+      short: 'Доставка по Києву через Glovo · самовивіз із 42 магазинів',
+      details:
+        'Швидка доставка по Києву через Glovo (від 49 ₴) та безкоштовний самовивіз із фірмових магазинів ROSHEN у Києві (понад 40 точок).',
+    },
+  },
 ];
 
 export const CATEGORIES = [
@@ -623,6 +637,66 @@ export function buildSeedDeals() {
       conditions: [
         'Діє для учасників програми «Власний Рахунок» з п’ятниці по неділю.',
         'До 6 пляшок в один чек.',
+      ],
+    },
+
+    // --- РОШЕН ---
+    {
+      id: 'roshen-butter-1',
+      title: 'Масло солодковершкове Екстра ROSHEN 82.5%',
+      brand: 'ROSHEN',
+      storeId: 'roshen',
+      category: 'oils_butter',
+      oldPrice: 124.0,
+      newPrice: 86.9,
+      unit: '200 г',
+      pricePerBaseUnit: '434.50 ₴/кг',
+      startOffset: -2,
+      endOffset: 5,
+      promoType: 'Фірмова ціна',
+      loyaltyRequired: false,
+      conditions: [
+        'Діє у всіх фірмових магазинах ROSHEN у м. Київ.',
+        'Власне виробництво Вінницького молочного заводу ROSHEN.',
+        'Максимум 4 пачки в один чек за акційною ціною.',
+      ],
+    },
+    {
+      id: 'roshen-dairy-1',
+      title: 'Молоко згущене незбиране з цукром ROSHEN 8.5%',
+      brand: 'ROSHEN',
+      storeId: 'roshen',
+      category: 'dairy',
+      oldPrice: 76.5,
+      newPrice: 52.9,
+      unit: '290 г',
+      pricePerBaseUnit: '182.41 ₴/кг',
+      startOffset: -1,
+      endOffset: 6,
+      promoType: 'Тиждень вигоди',
+      loyaltyRequired: false,
+      conditions: [
+        'Діє у фірмових магазинах ROSHEN у Києві та при замовленні через Glovo.',
+        'Знижка застосовується автоматично на касі.',
+      ],
+    },
+    {
+      id: 'roshen-dairy-2',
+      title: 'Вершки ультрапастеризовані ROSHEN 33% для збивання',
+      brand: 'ROSHEN',
+      storeId: 'roshen',
+      category: 'dairy',
+      oldPrice: 138.0,
+      newPrice: 94.9,
+      unit: '500 г',
+      pricePerBaseUnit: '189.80 ₴/кг',
+      startOffset: 2,
+      endOffset: 9,
+      promoType: 'Скоро: Кондитерський тиждень',
+      loyaltyRequired: false,
+      conditions: [
+        'Акція стартує через 2 дні у всіх фірмових магазинах ROSHEN м. Києва.',
+        'Кількість акційного товару обмежена складськими запасами.',
       ],
     },
   ];

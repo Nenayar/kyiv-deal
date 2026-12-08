@@ -77,6 +77,11 @@ export async function refreshDeals() {
       reason: 'Публічне API відсутнє — використано демо-каталог',
       deals: [],
     }),
+    roshen: async () => ({
+      ok: false,
+      reason: 'Публічне API відсутнє — використано фірмовий демо-каталог',
+      deals: [],
+    }),
   };
 
   const results = await Promise.all(
