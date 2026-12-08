@@ -32,7 +32,12 @@ const els = {
   resultsSummary: document.getElementById('resultsSummary'),
   activeChips: document.getElementById('activeChips'),
   filtersPanel: document.getElementById('filtersPanel'),
+  filtersBackdrop: document.getElementById('filtersBackdrop'),
   btnToggleFilters: document.getElementById('btnToggleFilters'),
+  btnCloseFilters: document.getElementById('btnCloseFilters'),
+  btnApplyFilters: document.getElementById('btnApplyFilters'),
+  mobileFilterBadge: document.getElementById('mobileFilterBadge'),
+  mobileQuickCategories: document.getElementById('mobileQuickCategories'),
   btnResetFilters: document.getElementById('btnResetFilters'),
   btnSources: document.getElementById('btnSources'),
   syncDot: document.getElementById('syncDot'),
@@ -202,6 +207,8 @@ function renderMetaUI() {
     )
     .join('');
 
+  renderMobileQuickCategories();
+
   // Populate Add Deal modal selects
   els.formStoreSelect.innerHTML = state.meta.stores
     .map((s) => `<option value="${s.id}">${escapeHtml(s.name)}</option>`)
@@ -239,6 +246,54 @@ function renderSourcesModal() {
       minute: '2-digit',
     })}`;
   }
+}
+
+function renderMobileQuickCategories() {
+  if (!state.meta || !els.mobileQuickCategories) return;
+  const allActive = state.filters.categories.size === 0;
+  const pills = [
+    `<button type="button" class="qcat-pill ${allActive ? 'active' : ''}" data-qcat="all">Усі</button>`,
+    ...state.meta.categories.map(
+      (cat) => `
+      <button type="button" class="qcat-pill ${
+        state.filters.categories.has(cat.id) ? 'active' : ''
+      }" data-qcat="${cat.id}">
+        <span>${cat.icon}</span>
+        <span>${escapeHtml(cat.name)}</span>
+      </button>
+    `
+    ),
+  ];
+  els.mobileQuickCategories.innerHTML = pills.join('');
+}
+
+function updateMobileFilterState() {
+  const activeCount =
+    state.filters.stores.size +
+    state.filters.categories.size +
+    (state.filters.minDiscount > 0 ? 1 : 0) +
+    (state.filters.maxPrice ? 1 : 0) +
+    (state.filters.noLoyaltyOnly ? 1 : 0);
+
+  if (els.mobileFilterBadge) {
+    els.mobileFilterBadge.textContent = String(activeCount);
+    els.mobileFilterBadge.classList.toggle('hidden', activeCount === 0);
+  }
+  if (els.btnApplyFilters) {
+    els.btnApplyFilters.textContent = `Показати пропозиції (${state.deals.length})`;
+  }
+}
+
+function openMobileFilters() {
+  els.filtersPanel.classList.add('open');
+  els.filtersBackdrop?.classList.remove('hidden');
+  document.body.classList.add('no-scroll');
+}
+
+function closeMobileFilters() {
+  els.filtersPanel.classList.remove('open');
+  els.filtersBackdrop?.classList.add('hidden');
+  document.body.classList.remove('no-scroll');
 }
 
 function renderActiveChips() {
@@ -292,6 +347,7 @@ function renderDeals() {
   const count = state.deals.length;
   els.resultsSummary.textContent =
     count === 0 ? 'Нічого не знайдено' : `Знайдено пропозицій: ${count}`;
+  updateMobileFilterState();
 
   if (count === 0) {
     els.dealsGrid.innerHTML = `
@@ -602,6 +658,24 @@ function setupEventListeners() {
     if (!id) return;
     if (e.target.checked) state.filters.categories.add(id);
     else state.filters.categories.delete(id);
+    renderMobileQuickCategories();
+    fetchDeals();
+  });
+
+  // Mobile quick category pills
+  els.mobileQuickCategories?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-qcat]');
+    if (!btn) return;
+    const catId = btn.dataset.qcat;
+    if (catId === 'all') {
+      state.filters.categories.clear();
+    } else if (state.filters.categories.has(catId)) {
+      state.filters.categories.delete(catId);
+    } else {
+      state.filters.categories.clear();
+      state.filters.categories.add(catId);
+    }
+    renderMetaUI();
     fetchDeals();
   });
 
@@ -659,10 +733,11 @@ function setupEventListeners() {
     fetchDeals();
   });
 
-  // Mobile filters toggle
-  els.btnToggleFilters.addEventListener('click', () => {
-    els.filtersPanel.classList.toggle('open');
-  });
+  // Mobile filters bottom sheet
+  els.btnToggleFilters.addEventListener('click', openMobileFilters);
+  els.btnCloseFilters?.addEventListener('click', closeMobileFilters);
+  els.btnApplyFilters?.addEventListener('click', closeMobileFilters);
+  els.filtersBackdrop?.addEventListener('click', closeMobileFilters);
 
   // Deals grid actions
   els.dealsGrid.addEventListener('click', (e) => {
@@ -841,13 +916,14 @@ function setupEventListeners() {
     }
   });
 
-  // Escape closes modals/drawer
+  // Escape closes modals/drawer/mobile filters
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       els.dealModal.classList.add('hidden');
       els.sourcesModal.classList.add('hidden');
       els.addDealModal.classList.add('hidden');
       els.listDrawerBackdrop.classList.add('hidden');
+      closeMobileFilters();
     }
   });
 }

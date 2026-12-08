@@ -26,15 +26,15 @@
         <div class="topbar-actions">
           <button id="btnSources" class="btn btn-ghost" type="button" title="Стан джерел даних">
             <span class="status-dot" id="syncDot"></span>
-            <span id="syncSummary">Джерела</span>
+            <span id="syncSummary" class="hide-xs">Джерела</span>
           </button>
 
-          <button id="btnAddDeal" class="btn btn-outline" type="button">
-            + Додати акцію
+          <button id="btnAddDeal" class="btn btn-outline" type="button" title="Додати акцію">
+            <span class="plus-only">+</span><span class="hide-xs"> Додати акцію</span>
           </button>
 
-          <button id="btnShoppingList" class="btn btn-primary" type="button">
-            <span>🛒 Мій список</span>
+          <button id="btnShoppingList" class="btn btn-primary" type="button" title="Мій список покупок">
+            <span>🛒<span class="hide-xs"> Мій список</span></span>
             <span class="badge-pill" id="listCountBadge">0</span>
           </button>
         </div>
@@ -80,17 +80,28 @@
           </div>
 
           <button id="btnToggleFilters" class="btn btn-outline mobile-only" type="button">
-            Фільтри
+            <span>⚙️ Фільтри</span>
+            <span id="mobileFilterBadge" class="filter-count-badge hidden">0</span>
           </button>
         </div>
+
+        <!-- Mobile Quick Category Bar -->
+        <div id="mobileQuickCategories" class="quick-categories mobile-only" aria-label="Швидкий вибір категорії"></div>
       </section>
+
+      <!-- Mobile Filters Backdrop -->
+      <div id="filtersBackdrop" class="filters-backdrop hidden" aria-hidden="true"></div>
 
       <!-- Content Grid: Sidebar + Deals -->
       <div class="workspace">
         <aside id="filtersPanel" class="filters-panel" aria-label="Фільтри">
+          <div class="filters-sheet-handle mobile-only" aria-hidden="true"></div>
           <div class="filters-header">
             <h2>Фільтри</h2>
-            <button id="btnResetFilters" class="link-btn" type="button">Скинути все</button>
+            <div class="filters-header-actions">
+              <button id="btnResetFilters" class="link-btn" type="button">Скинути все</button>
+              <button id="btnCloseFilters" class="modal-close static mobile-only" type="button" aria-label="Закрити фільтри">&times;</button>
+            </div>
           </div>
 
           <div class="filter-group">
@@ -140,6 +151,12 @@
               <input id="noLoyaltyCheck" type="checkbox" />
               <span>Лише без картки лояльності</span>
             </label>
+          </div>
+
+          <div class="filters-mobile-footer mobile-only">
+            <button id="btnApplyFilters" class="btn btn-primary full-width" type="button">
+              Показати пропозиції
+            </button>
           </div>
         </aside>
 
