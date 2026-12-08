@@ -340,8 +340,20 @@ function renderDeals() {
               </div>
               <div class="savings-line">Економія ${formatPrice(deal.savings)}</div>
             </div>
-            <span class="discount-badge">-${deal.discountPercent}%</span>
+            <div class="discount-badge ${deal.discountPercent >= 30 ? 'hot' : ''}" aria-label="Знижка ${deal.discountPercent} відсотків">
+              <span class="discount-label">Знижка</span>
+              <span class="discount-value">-${deal.discountPercent}%</span>
+            </div>
           </div>
+
+          ${
+            store.delivery
+              ? `<div class="delivery-strip">
+                  <span aria-hidden="true">🚚</span>
+                  <span><strong>Доставка по Києву:</strong> ${escapeHtml(store.delivery.short)}</span>
+                </div>`
+              : ''
+          }
 
           <div class="condition-preview">
             ${loyaltyBadge}
@@ -393,8 +405,20 @@ function openDealModal(dealId) {
         </div>
         <div class="savings-line">Ви заощаджуєте ${formatPrice(deal.savings)} на одиниці</div>
       </div>
-      <span class="discount-badge">-${deal.discountPercent}%</span>
+      <div class="discount-badge ${deal.discountPercent >= 30 ? 'hot' : ''}">
+        <span class="discount-label">Знижка</span>
+        <span class="discount-value">-${deal.discountPercent}%</span>
+      </div>
     </div>
+
+    ${
+      store.delivery
+        ? `<div class="delivery-modal-box">
+            <div class="delivery-title">🚚 Доставка по Києву (${escapeHtml(store.delivery.service)})</div>
+            <div>${escapeHtml(store.delivery.details)}</div>
+          </div>`
+        : ''
+    }
 
     <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:16px;font-size:0.9rem;">
       <div><strong>Тип акції:</strong> ${escapeHtml(deal.promoType)}</div>

@@ -6,6 +6,12 @@ export const STORES = [
     bgSoft: '#FFF3E8',
     loyaltyName: 'Власний Рахунок',
     kyivStoresCount: 112,
+    delivery: {
+      service: 'silpo.ua / Glovo',
+      short: 'Кур’єр по Києву від 49 ₴ · безкошт. від 1500 ₴',
+      details:
+        'Кур’єрська доставка по Києву від 1 год через застосунок Сільпо або Glovo (від 49 ₴, безкоштовно від 1500 ₴). Самовивіз із магазину — безкоштовно.',
+    },
   },
   {
     id: 'atb',
@@ -14,6 +20,12 @@ export const STORES = [
     bgSoft: '#EBF3FF',
     loyaltyName: 'Картка АТБ',
     kyivStoresCount: 185,
+    delivery: {
+      service: 'АТБ Доставка',
+      short: 'Швидка доставка по Києву за 60 хв від 49 ₴',
+      details:
+        'Адресна доставка по Києву за 60 хв через zakaz.atbmarket.com (від 49 ₴). Також доступний безкоштовний самовивіз у вибраному магазині АТБ.',
+    },
   },
   {
     id: 'novus',
@@ -22,6 +34,12 @@ export const STORES = [
     bgSoft: '#EAF7EF',
     loyaltyName: 'NOVUS Plus',
     kyivStoresCount: 68,
+    delivery: {
+      service: 'Zakaz.ua / Glovo',
+      short: 'Доставка по Києву (Zakaz.ua / Glovo) · від 69 ₴',
+      details:
+        'Планова доставка по Києву через Zakaz.ua (від 69 ₴, безкоштовно від 1500 ₴) та експрес-доставка через Glovo. Самовивіз Drive — безкоштовно.',
+    },
   },
   {
     id: 'fora',
@@ -30,6 +48,12 @@ export const STORES = [
     bgSoft: '#E8F8EE',
     loyaltyName: 'Фора Club',
     kyivStoresCount: 124,
+    delivery: {
+      service: 'fora.ua / Glovo',
+      short: 'Доставка по Києву від 49 ₴ · безкошт. від 1200 ₴',
+      details:
+        'Доставка по Києву від 60 хв через застосунок «Фора» або Glovo (від 49 ₴, безкоштовно від 1200 ₴). Самовивіз із найближчого магазину — безкоштовно.',
+    },
   },
   {
     id: 'varus',
@@ -38,6 +62,12 @@ export const STORES = [
     bgSoft: '#FDECEC',
     loyaltyName: 'VARUS PERFECT',
     kyivStoresCount: 34,
+    delivery: {
+      service: 'varus.ua / Zakaz.ua',
+      short: 'Доставка по Києву від 59 ₴ · безкошт. від 1500 ₴',
+      details:
+        'Планова кур’єрська доставка по Києву з інтервалом 2 години через varus.ua або Zakaz.ua (від 59 ₴, безкоштовно від 1500 ₴).',
+    },
   },
   {
     id: 'auchan',
@@ -46,6 +76,12 @@ export const STORES = [
     bgSoft: '#FCEAEA',
     loyaltyName: 'Мій Ашан',
     kyivStoresCount: 11,
+    delivery: {
+      service: 'Zakaz.ua / Pick Up',
+      short: 'Доставка по Києву (Zakaz.ua) + Pick Up Point',
+      details:
+        'Доставка по всьому Києву через Zakaz.ua (від 69 ₴, безкоштовно від 1800 ₴), а також безкоштовний самовивіз із гіпермаркетів та точок Pick Up Point.',
+    },
   },
 ];
 

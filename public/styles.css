@@ -610,12 +610,13 @@ input[type='range'] {
 
 .price-box {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   background: var(--bg);
-  padding: 11px 12px;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
+  border: 1px solid #e8eef5;
 }
 
 .price-main {
@@ -639,12 +640,38 @@ input[type='range'] {
 }
 
 .discount-badge {
-  background: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  background: linear-gradient(135deg, #ef4444, #ea580c);
   color: #fff;
-  font-size: 0.88rem;
-  font-weight: 800;
-  padding: 4px 9px;
-  border-radius: 8px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, 0.32);
+  flex-shrink: 0;
+  line-height: 1.05;
+}
+
+.discount-badge.hot {
+  background: linear-gradient(135deg, #dc2626, #b91c1c);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.38);
+}
+
+.discount-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.92;
+  margin-bottom: 2px;
+}
+
+.discount-value {
+  font-size: 1.42rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
 }
 
 .savings-line {
@@ -652,6 +679,42 @@ input[type='range'] {
   color: var(--success);
   font-weight: 600;
   margin-top: 2px;
+}
+
+.delivery-strip {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  font-size: 0.78rem;
+  color: #115e59;
+  line-height: 1.35;
+}
+
+.delivery-strip strong {
+  color: #0f766e;
+}
+
+.delivery-modal-box {
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 0.88rem;
+  color: #134e4a;
+}
+
+.delivery-modal-box .delivery-title {
+  font-weight: 700;
+  color: #0f766e;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .condition-preview {
